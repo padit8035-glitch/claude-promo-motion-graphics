@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Claude — promo by Lana v2</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-400.ttf");font-weight:400}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-500.ttf");font-weight:500}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-600.ttf");font-weight:600}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-700.ttf");font-weight:700}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-800.ttf");font-weight:800}
+@font-face{font-family:"Newsreader";src:url("assets/fonts/Newsreader-400.ttf");font-weight:400}
+@font-face{font-family:"Newsreader";src:url("assets/fonts/Newsreader-500.ttf");font-weight:500}
+@font-face{font-family:"Newsreader";src:url("assets/fonts/Newsreader-600.ttf");font-weight:600}
+@font-face{font-family:"Newsreader";src:url("assets/fonts/Newsreader-Italic400.ttf");font-weight:400;font-style:italic}
+@font-face{font-family:"Newsreader";src:url("assets/fonts/Newsreader-Italic500.ttf");font-weight:500;font-style:italic}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono-400.ttf");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono-500.ttf");font-weight:500}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono-700.ttf");font-weight:700}
+</style>
+<style>
+  /* ===== layout system: 1920x1080, safe margin 140x84, content width 1640 ===== */
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#faf9f5;
+    font-family:"Inter",sans-serif;color:#141413;-webkit-font-smoothing:antialiased}
+  #root{position:relative;width:1920px;height:1080px;overflow:hidden;
+    background:linear-gradient(135deg,#faf9f5 0%,#f5f4ed 55%,#f0eee6 100%)}
+  #glow{position:absolute;width:1200px;height:1200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,119,87,.22),rgba(217,119,87,0) 65%);
+    top:-430px;right:-300px}
+  #glow2{position:absolute;width:950px;height:950px;border-radius:50%;
+    background:radial-gradient(circle,rgba(190,160,110,.20),rgba(190,160,110,0) 65%);
+    bottom:-450px;left:-250px}
+  #dots{position:absolute;inset:-80px;
+    background-image:radial-gradient(rgba(20,20,19,.10) 2px,transparent 2.1px);
+    background-size:46px 46px}
+  .scene{position:absolute;inset:0;padding:84px 140px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;opacity:0;will-change:transform,opacity}
+  .serif{font-family:"Newsreader",serif}
+  .clay{color:#c15f3c}
+  .eyebrow{font-size:24px;font-weight:700;letter-spacing:7px;color:#c15f3c;text-transform:uppercase}
+  h1{font-family:"Newsreader",serif;font-size:96px;line-height:1.05;font-weight:500;
+    letter-spacing:-1.5px;text-align:center}
+  h1 .clay{font-style:italic}
+  .sub{font-size:36px;line-height:1.45;color:#5c5952;margin-top:26px;text-align:center;font-weight:400}
+  .word{display:inline-block;will-change:transform,opacity,filter}
+  .ltr{display:inline-block;will-change:transform,opacity,filter}
+  .card{background:#fff;border:1.5px solid #e8e6dc;border-radius:28px;
+    box-shadow:0 28px 60px rgba(80,55,30,.12)}
+  .headrow{width:1640px;display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px}
+  .headrow h1{text-align:left;font-size:88px}
+  .headrow .sub{margin-top:0;text-align:right;width:520px;font-size:32px;padding-bottom:10px}
+  .lockup{display:flex;align-items:center;gap:44px}
+  .lockup img{display:block}
+  .lockup .name{font-family:"Newsreader",serif;font-weight:500;letter-spacing:-4px;line-height:1}
+
+  /* S1 opening */
+  #s1 .name{font-size:248px}
+  #s1 .sub{margin-top:44px;font-size:42px}
+  .modelrow{display:flex;gap:18px;margin-top:64px}
+  .modelchip{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #e8e6dc;
+    border-radius:999px;padding:16px 30px;font-size:28px;font-weight:600;box-shadow:0 14px 30px rgba(80,55,30,.10)}
+  .modelchip img{width:26px;height:26px}
+
+  /* S2 real chat UI */
+  #chatwin{width:1640px;height:712px;display:flex;overflow:hidden;border-radius:30px;position:relative;
+    background:#faf9f5;border:1.5px solid #e0ded2;box-shadow:0 44px 90px rgba(80,55,30,.18)}
+  #sidebar{width:330px;flex:0 0 330px;background:#f0eee6;border-right:1.5px solid #e0ded2;
+    padding:34px 28px;display:flex;flex-direction:column}
+  .sblogo{display:flex;align-items:center;gap:14px}
+  .sblogo img{width:38px;height:38px}
+  .sblogo span{font-family:"Newsreader",serif;font-size:36px;font-weight:500}
+  #newchat{margin-top:36px;background:#141413;color:#faf9f5;border-radius:16px;padding:18px 22px;
+    font-size:26px;font-weight:600;display:flex;align-items:center;gap:14px}
+  .sbsearch{margin-top:20px;border:1.5px solid #ddd9cb;border-radius:16px;padding:16px 22px;
+    font-size:24px;color:#8a877c;background:#faf9f5}
+  .sblabel{margin-top:38px;font-size:20px;font-weight:700;letter-spacing:3px;color:#8a877c}
+  .sbitem{margin-top:14px;padding:14px 18px;border-radius:14px;font-size:25px;color:#3d3d3a;
+    white-space:nowrap;overflow:hidden}
+  .sbitem.on{background:#e8e6dc;font-weight:600}
+  #sbuser{margin-top:auto;display:flex;align-items:center;gap:16px;padding-top:24px;
+    border-top:1.5px solid #e0ded2}
+  .avatar{width:52px;height:52px;border-radius:50%;background:#c15f3c;color:#faf9f5;
+    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;flex:0 0 52px}
+  #sbuser .nm{font-size:25px;font-weight:600}
+  #sbuser .pl{font-size:22px;color:#8a877c}
+  #chatmain{flex:1;padding:36px 44px 40px;display:flex;flex-direction:column;position:relative}
+  #topbar{display:flex;align-items:center;justify-content:space-between;height:60px}
+  #chattitle{font-size:28px;font-weight:600;color:#3d3d3a}
+  #modelchip{position:relative;width:244px;height:58px;margin-left:auto;border:1.5px solid #ddd9cb;border-radius:16px;
+    background:#fff;font-size:27px;font-weight:600}
+  #modelchip .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px}
+  #chipOpus{opacity:0}
+  #sharebtn{border:1.5px solid #ddd9cb;border-radius:16px;padding:14px 30px;font-size:25px;
+    font-weight:600;background:#fff}
+  #greeting{font-family:"Newsreader",serif;font-size:56px;font-weight:500;margin-top:34px}
+  #answer{margin-top:26px;flex:1;display:flex;gap:20px;opacity:0}
+  #answer .sparkav{width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:#f5f4ed;
+    border:1.5px solid #e8e6dc;display:flex;align-items:center;justify-content:center}
+  #answer .sparkav img{width:30px;height:30px}
+  #answer .body{flex:1;padding-top:6px}
+  #answer .who{font-size:24px;font-weight:700}
+  #answer .txt{font-size:30px;line-height:1.5;color:#3d3d3a;margin-top:10px}
+  .aline{height:18px;border-radius:9px;background:#e8e6dc;margin-top:20px;transform-origin:0 50%}
+  #suggest{display:flex;gap:16px;margin-top:28px}
+  .sgchip{border:1.5px solid #e0ded2;background:#fff;border-radius:999px;padding:14px 28px;
+    font-size:25px;font-weight:600;color:#5c5952}
+  #composer{height:196px;background:#fff;border:1.5px solid #ddd9cb;border-radius:26px;
+    padding:30px 34px;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(80,55,30,.08)}
+  #typedwrap{flex:1;font-size:33px;line-height:1.4;color:#141413}
+  #caret{display:inline-block;width:3.5px;height:38px;background:#c15f3c;vertical-align:-5px;margin-left:3px}
+  #comprow{display:flex;align-items:center;gap:18px;height:64px}
+  .toolbtn{width:56px;height:56px;border-radius:50%;border:1.5px solid #e0ded2;background:#faf9f5;
+    display:flex;align-items:center;justify-content:center;font-size:32px;color:#5c5952}
+  #compmodel{font-size:26px;font-weight:600;color:#5c5952;margin-left:8px}
+  #send{margin-left:18px;width:64px;height:64px;border-radius:50%;background:#d97757;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700}
+  #dropdown{position:absolute;right:44px;bottom:252px;width:520px;background:#fff;border:1.5px solid #e0ded2;
+    border-radius:24px;box-shadow:0 36px 70px rgba(80,55,30,.22);padding:14px;opacity:0;z-index:20}
+  .ddrow{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:16px}
+  .ddrow img{width:34px;height:34px;flex:0 0 34px}
+  .ddrow .dn{font-size:29px;font-weight:600}
+  .ddrow .dr{font-size:23px;color:#8a877c;margin-top:3px}
+  .ddrow .ck{margin-left:auto;font-size:30px;color:#c15f3c;font-weight:700}
+  #cursor{position:absolute;z-index:30;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+  #ripple{position:absolute;width:30px;height:30px;border:5px solid #c15f3c;border-radius:50%;z-index:29}
+
+  /* S3 models */
+  #modelcards{display:flex;gap:36px;width:1640px;margin-top:44px}
+  .mcard{width:522px;height:660px;padding:42px 46px 38px;display:flex;flex-direction:column;position:relative}
+  .mcard.hot{border:2.5px solid #d97757}
+  .mtag{font-size:21px;font-weight:700;letter-spacing:4px;color:#c15f3c;text-transform:uppercase}
+  .mcard .mspark{margin-top:26px;width:64px;height:64px}
+  .mname{font-family:"Newsreader",serif;font-size:62px;font-weight:500;margin-top:20px;line-height:1.05}
+  .mname .ver{color:#c15f3c;font-style:italic}
+  .mrole{font-size:29px;line-height:1.42;color:#5c5952;margin-top:14px;min-height:84px}
+  .mdiv{height:1.5px;background:#e8e6dc;margin:6px 0 26px}
+  .mprice{font-family:"JetBrains Mono",monospace;font-size:38px;font-weight:700}
+  .mprice small{font-size:23px;color:#8a877c;font-weight:400}
+  .munit{font-size:23px;color:#8a877c;margin-top:8px}
+  .mfeats{margin-top:auto;padding-top:24px}
+  .mfeat{display:flex;align-items:center;gap:14px;font-size:27px;font-weight:500;color:#3d3d3a;margin-top:13px}
+  .mfeat .ck{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#f7e3d5;color:#c15f3c;
+    display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+  .mbadge{position:absolute;top:-26px;left:50%;background:#c15f3c;color:#faf9f5;
+    font-size:21px;font-weight:700;letter-spacing:3px;padding:13px 30px;border-radius:999px;white-space:nowrap}
+
+  /* S4 code */
+  .row{display:flex;align-items:center}
+  #codewin{width:1020px;flex:0 0 1020px;background:#262624;border-radius:30px;overflow:hidden;
+    box-shadow:0 44px 90px rgba(60,40,20,.32);color:#faf9f5}
+  #codehead{height:76px;display:flex;align-items:center;gap:16px;padding:0 36px;
+    background:#1f1e1d;border-bottom:1.5px solid #3d3d3a}
+  .cdot{width:20px;height:20px;border-radius:50%}
+  #codetab{margin-left:18px;background:#30302e;border-radius:12px;padding:11px 24px;
+    font-family:"JetBrains Mono",monospace;font-size:24px}
+  #codebrand{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;color:#b0aea5}
+  #codebrand img{width:28px;height:28px}
+  #codebody{position:relative;padding:34px 0 30px}
+  #hlbar{position:absolute;left:18px;right:18px;top:0;border-radius:14px;
+    background:rgba(217,119,87,.18);border:2px solid rgba(217,119,87,.65);opacity:0}
+  .cline{display:flex;align-items:center;height:58px;padding:0 44px;position:relative;
+    font-family:"JetBrains Mono",monospace;font-size:30px;white-space:nowrap}
+  .cline .ln{width:52px;flex:0 0 52px;color:#6e6c64;font-size:24px;text-align:right;padding-right:28px}
+  .k{color:#e8a184}.s{color:#b7c99a}.f{color:#e9c46a}.c{color:#8d8378;font-style:italic}
+  #codefoot{height:78px;display:flex;align-items:center;gap:16px;padding:0 44px;
+    background:#1f1e1d;border-top:1.5px solid #3d3d3a;font-size:26px;font-weight:600}
+  #testbadge{display:flex;align-items:center;gap:14px;opacity:0}
+  #testbadge .ok{width:40px;height:40px;border-radius:50%;background:#5c7a4e;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:24px}
+  #codefoot .muted{color:#8a877c;font-weight:400}
+  #s4 .side{width:540px;flex:0 0 540px;margin-left:80px}
+  #s4 .side h1{text-align:left;font-size:92px}
+  #s4 .side .sub{text-align:left;font-size:34px}
+  .ccchip{display:inline-flex;align-items:center;gap:14px;background:#141413;color:#faf9f5;
+    border-radius:999px;padding:16px 32px;font-size:27px;font-weight:600;margin-bottom:40px}
+  .ccchip img{width:30px;height:30px}
+
+  /* S5 artifacts */
+  #artrow{display:flex;gap:48px;width:1640px}
+  #minichat{width:520px;flex:0 0 520px;height:660px;padding:40px;display:flex;flex-direction:column}
+  .ububble{align-self:flex-end;background:#f0eee6;border-radius:24px 24px 8px 24px;
+    padding:24px 28px;font-size:29px;line-height:1.45;max-width:420px}
+  .cmsg{margin-top:36px;display:flex;gap:16px}
+  .cmsg img{width:34px;height:34px;flex:0 0 34px;margin-top:4px}
+  .cmsg .txt{font-size:29px;line-height:1.5;color:#3d3d3a}
+  #artchip{margin-top:32px;border:1.5px solid #e0ded2;border-radius:20px;padding:24px 26px;
+    display:flex;align-items:center;gap:18px;background:#faf9f5}
+  #artchip .tile{width:64px;height:64px;flex:0 0 64px;border-radius:16px;background:#d97757;
+    display:flex;align-items:center;justify-content:center}
+  #artchip .tile img{width:40px;height:40px}
+  #artchip .at{font-size:28px;font-weight:600}
+  #artchip .as{font-size:23px;color:#8a877c;margin-top:3px}
+  #minichat .spacer{flex:1}
+  #minicomposer{height:84px;border:1.5px solid #ddd9cb;border-radius:22px;display:flex;align-items:center;
+    padding:0 28px;font-size:27px;color:#8a877c;background:#fff}
+  #panel{flex:1;height:660px;overflow:hidden;display:flex;flex-direction:column}
+  #panelhead{height:84px;flex:0 0 84px;display:flex;align-items:center;gap:18px;padding:0 36px;
+    border-bottom:1.5px solid #e8e6dc;background:#faf9f5}
+  #panelhead img{width:34px;height:34px}
+  #panelhead .pt{font-size:29px;font-weight:600}
+  #panelhead .ps{font-size:23px;color:#8a877c}
+  .pbtn{margin-left:auto;border:1.5px solid #ddd9cb;border-radius:14px;padding:12px 26px;
+    font-size:24px;font-weight:600;background:#fff}
+  .pbtn.dark{background:#141413;color:#faf9f5;border-color:#141413;margin-left:14px}
+  #panelbody{flex:1;padding:40px 44px;display:flex;flex-direction:column}
+  #kpis{display:flex;gap:28px}
+  .kpi{flex:1;background:#faf9f5;border:1.5px solid #e8e6dc;border-radius:22px;padding:28px 32px}
+  .kpi .kl{font-size:22px;font-weight:700;letter-spacing:2.5px;color:#8a877c;text-transform:uppercase}
+  .kpi .kv{font-family:"Newsreader",serif;font-size:62px;font-weight:500;margin-top:10px}
+  .kpi .kd{font-size:24px;color:#5c7a4e;font-weight:600;margin-top:6px}
+  #chart{margin-top:40px;flex:1;display:flex;align-items:flex-end;gap:34px;
+    border-bottom:2.5px solid #e0ded2;padding:0 12px}
+  .barwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar{width:100%;border-radius:14px 14px 0 0;background:#d97757;transform-origin:50% 100%}
+  .bar.alt{background:#e8c4ae}
+  #chartlabels{display:flex;gap:34px;padding:16px 12px 0}
+  #chartlabels span{flex:1;text-align:center;font-size:23px;color:#8a877c;font-weight:600}
+
+  /* S6 documents */
+  #docrow{display:flex;align-items:center;gap:64px;margin-top:54px}
+  #docstack{position:relative;width:470px;height:620px;flex:0 0 470px}
+  .page{position:absolute;inset:0;background:#fff;border:1.5px solid #e8e6dc;border-radius:24px;
+    padding:50px 46px;box-shadow:0 28px 56px rgba(80,55,30,.13)}
+  .page .pl{height:18px;border-radius:9px;background:#e8e6dc;margin-bottom:27px}
+  .page .pl.dark{background:rgba(193,95,60,.55);width:55%}
+  #arrow6{font-size:96px;color:#c15f3c;font-family:"Newsreader",serif}
+  #summary{width:860px;padding:54px 60px}
+  #summary h3{font-family:"Newsreader",serif;font-size:52px;font-weight:500;margin-bottom:36px}
+  .bullet{display:flex;gap:24px;align-items:flex-start;font-size:37px;line-height:1.42;margin-bottom:30px}
+  .bullet .ck{flex:0 0 50px;width:50px;height:50px;border-radius:50%;background:#c15f3c;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:28px;margin-top:3px}
+  #counter{font-size:34px;color:#5c5952;margin-top:6px}
+  #counter b{color:#c15f3c;font-size:48px}
+
+  /* S7 reasoning */
+  #pathwrap{position:relative;width:1640px;height:380px;margin-top:70px}
+  .node{position:absolute;top:0;width:410px;text-align:center}
+  .node .ball{width:124px;height:124px;margin:0 auto;border-radius:50%;background:#fff;
+    border:2.5px solid #e0ded2;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 22px 44px rgba(80,55,30,.13)}
+  .node .ball img{width:58px;height:58px}
+  .node h4{font-size:44px;font-weight:600;margin-top:32px}
+  .node p{font-size:29px;color:#5c5952;margin-top:10px;line-height:1.45;padding:0 36px}
+  #s7chips{display:flex;gap:20px;margin-top:26px}
+  .chip{background:#fff;border:1.5px solid #e0ded2;border-radius:999px;padding:17px 36px;
+    font-size:29px;font-weight:600;box-shadow:0 16px 32px rgba(80,55,30,.10)}
+
+  /* S8 closing */
+  #s8 .name{font-size:232px}
+  #s8 .tag{font-family:"Newsreader",serif;font-size:70px;font-weight:500;margin-top:48px}
+  #s8 .tag i{color:#c15f3c}
+  #finalpill{margin-top:60px;background:#141413;color:#faf9f5;border-radius:999px;
+    padding:24px 58px;font-size:32px;font-weight:600;display:flex;align-items:center;gap:18px}
+  #finalpill img{width:34px;height:34px}
+  #s8 .models{margin-top:44px;font-size:27px;color:#8a877c;font-weight:600;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="1920" data-height="1080"
+     data-start="0" data-duration="38.5" data-fps="60"
+     data-motion-blur="on" data-motion-blur-shutter="180">
+  <div id="glow"></div><div id="glow2"></div><div id="dots"></div>
+  <audio id="music" src="assets/music.wav" data-start="0" data-duration="38.5" data-volume="0.9"></audio>
+
+  <!-- S1 0-3.5 opening lockup -->
+  <section class="scene" id="s1">
+    <div class="eyebrow" id="eye1">Introducing</div>
+    <div class="lockup" style="margin-top:52px">
+      <img id="spark1" src="assets/brand/claude-spark.svg" width="196" height="196" alt=""/>
+      <div class="name" id="name1"></div>
+    </div>
+    <div class="sub" id="sub1">The AI for people who build.</div>
+    <div class="modelrow">
+      <div class="modelchip"><img src="assets/brand/claude-spark.svg" alt=""/>Opus 5.6</div>
+      <div class="modelchip"><img src="assets/brand/claude-spark.svg" alt=""/>Sonnet 5.6</div>
+      <div class="modelchip"><img src="assets/brand/claude-spark.svg" alt=""/>Haiku 5.5</div>
+    </div>
+  </section>
+
+  <!-- S2 3.5-9 real chat UI + model picker -->
+  <section class="scene" id="s2">
+    <div class="headrow">
+      <h1 id="h2"></h1>
+      <div class="sub" id="sub2">A calm workspace for hard questions.</div>
+    </div>
+    <div id="chatwin">
+      <aside id="sidebar">
+        <div class="sblogo"><img src="assets/brand/claude-spark.svg" alt=""/><span>Claude</span></div>
+        <div id="newchat">＋ New chat</div>
+        <div class="sbsearch">Search chats</div>
+        <div class="sblabel">RECENTS</div>
+        <div class="sbitem on">Launch plan — Q1</div>
+        <div class="sbitem">Refactor the API layer</div>
+        <div class="sbitem">Board summary</div>
+        <div class="sbitem">Kyoto itinerary</div>
+        <div id="sbuser"><div class="avatar">A</div>
+          <div><div class="nm">Your workspace</div><div class="pl">Pro plan</div></div></div>
+      </aside>
+      <div id="chatmain">
+        <div id="topbar">
+          <div id="chattitle">Launch plan — Q1</div>
+          <div id="sharebtn">Share</div>
+        </div>
+        <div id="greeting">What are we building today?</div>
+        <div id="answer">
+          <div class="sparkav"><img src="assets/brand/claude-spark.svg" alt=""/></div>
+          <div class="body">
+            <div class="who">Claude</div>
+            <div class="txt">Here is a launch plan you can ship this week.</div>
+            <div class="aline" style="width:88%"></div>
+            <div class="aline" style="width:72%"></div>
+            <div id="suggest"><div class="sgchip">Draft the announcement</div>
+            <div class="sgchip">Assign owners</div><div class="sgchip">Flag the risks</div></div>
+          </div>
+        </div>
+        <div id="composer">
+          <div id="typedwrap"><span id="typed"></span><span id="caret"></span></div>
+          <div id="comprow">
+            <div class="toolbtn">＋</div><div class="toolbtn">◎</div>
+            <div id="compmodel">Extended thinking</div>
+            <div id="modelchip">
+              <div class="lbl" id="chipSonnet">Sonnet 5.6 <span style="color:#8a877c">▾</span></div>
+              <div class="lbl" id="chipOpus">Opus 5.6 <span style="color:#8a877c">▾</span></div>
+            </div>
+            <div id="send">↑</div>
+          </div>
+        </div>
+        <div id="dropdown">
+          <div class="ddrow" id="ddOpus"><img src="assets/brand/claude-spark.svg" alt=""/>
+            <div><div class="dn">Opus 5.6</div><div class="dr">Most capable · agentic coding</div></div>
+            <div class="ck" id="ddCheck" style="opacity:0">✓</div></div>
+          <div class="ddrow" id="ddSonnet"><img src="assets/brand/claude-spark.svg" alt=""/>
+            <div><div class="dn">Sonnet 5.6</div><div class="dr">Best balance of speed and intelligence</div></div>
+            <div class="ck" id="ddCheckSonnet">✓</div></div>
+          <div class="ddrow"><img src="assets/brand/claude-spark.svg" alt=""/>
+            <div><div class="dn">Haiku 5.5</div><div class="dr">Fastest · high-volume work</div></div></div>
+        </div>
+      </div>
+      <svg id="cursor" width="52" height="52" viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.5 13.5 L16 21 L13 22.5 L9.5 15 L4 19 Z" fill="#141413" stroke="#fff" stroke-width="1.4"/></svg>
+      <div id="ripple"></div>
+    </div>
+  </section>
+
+  <!-- S3 9-14 models -->
+  <section class="scene" id="s3">
+    <div class="eyebrow" id="eye3">The Claude family</div>
+    <h1 id="h3" style="margin-top:24px"></h1>
+    <div id="modelcards">
+      <div class="card mcard">
+        <div class="mtag">Most capable</div>
+        <img class="mspark" src="assets/brand/claude-spark.svg" width="84" height="84" alt=""/>
+        <div class="mname">Opus <span class="ver">5.6</span></div>
+        <div class="mrole">Long-running agentic coding and deep knowledge work.</div>
+        <div class="mdiv"></div>
+        <div class="mprice">$4 <small>/</small> $20</div>
+        <div class="munit">input / output · per million tokens</div>
+        <div class="mfeats"><div class="mfeat"><span class="ck">✓</span>Agentic coding</div><div class="mfeat"><span class="ck">✓</span>Deep research</div><div class="mfeat"><span class="ck">✓</span>Long-horizon tasks</div></div>
+      </div>
+      <div class="card mcard hot">
+        <div class="mbadge">MOST POPULAR</div>
+        <div class="mtag">Best balance</div>
+        <img class="mspark" src="assets/brand/claude-spark.svg" width="84" height="84" alt=""/>
+        <div class="mname">Sonnet <span class="ver">5.6</span></div>
+        <div class="mrole">The best mix of speed and intelligence for everyday work.</div>
+        <div class="mdiv"></div>
+        <div class="mprice">$2 <small>/</small> $10</div>
+        <div class="munit">input / output · per million tokens</div>
+        <div class="mfeats"><div class="mfeat"><span class="ck">✓</span>Coding and writing</div><div class="mfeat"><span class="ck">✓</span>Analysis</div><div class="mfeat"><span class="ck">✓</span>Everyday workflows</div></div>
+      </div>
+      <div class="card mcard">
+        <div class="mtag">Fastest</div>
+        <img class="mspark" src="assets/brand/claude-spark.svg" width="84" height="84" alt=""/>
+        <div class="mname">Haiku <span class="ver">5.5</span></div>
+        <div class="mrole">Near-instant answers for high-volume, everyday tasks.</div>
+        <div class="mdiv"></div>
+        <div class="mprice">$0.10 <small>/</small> $0.50</div>
+        <div class="munit">input / output · per million tokens</div>
+        <div class="mfeats"><div class="mfeat"><span class="ck">✓</span>Chat and support</div><div class="mfeat"><span class="ck">✓</span>Classification</div><div class="mfeat"><span class="ck">✓</span>Real-time apps</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 14-19.5 Claude Code -->
+  <section class="scene" id="s4">
+    <div class="row">
+      <div id="codewin">
+        <div id="codehead">
+          <span class="cdot" style="background:#d97757"></span>
+          <span class="cdot" style="background:#e9c46a"></span>
+          <span class="cdot" style="background:#8fae7d"></span>
+          <div id="codetab">launch.ts</div>
+          <div id="codebrand"><img src="assets/brand/claude-spark-ivory.svg" alt=""/>Claude Code</div>
+        </div>
+        <div id="codebody">
+          <div id="hlbar"></div>
+          <div class="cline"><span class="ln">1</span><span class="c">// ship the feature</span></div>
+          <div class="cline"><span class="ln">2</span><span><span class="k">async function</span> <span class="f">launch</span>(idea) {</span></div>
+          <div class="cline"><span class="ln">3</span><span>&nbsp;&nbsp;<span class="k">const</span> plan = <span class="k">await</span> claude.<span class="f">think</span>(idea);</span></div>
+          <div class="cline"><span class="ln">4</span><span>&nbsp;&nbsp;<span class="k">const</span> app&nbsp; = <span class="k">await</span> claude.<span class="f">build</span>(plan);</span></div>
+          <div class="cline"><span class="ln">5</span><span>&nbsp;&nbsp;<span class="k">return</span> app.<span class="f">deploy</span>(<span class="s">"production"</span>);</span></div>
+          <div class="cline"><span class="ln">6</span><span>}</span></div>
+        </div>
+        <div id="codefoot">
+          <div id="testbadge"><span class="ok">✓</span><span>Tests passing</span>
+            <span class="muted">24 / 24 · ready to deploy</span></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="ccchip"><img src="assets/brand/claude-spark-ivory.svg" alt=""/>Claude Code</div>
+        <h1 id="h4"></h1>
+        <div class="sub" id="sub4">From a rough idea to working software — in your terminal, on your codebase.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 19.5-25 artifacts -->
+  <section class="scene" id="s5">
+    <div class="headrow">
+      <h1 id="h5"></h1>
+      <div class="sub" id="sub5">Dashboards, documents and prototypes — created beside the chat.</div>
+    </div>
+    <div id="artrow">
+      <div class="card" id="minichat">
+        <div class="ububble">Build me a launch dashboard from this data.</div>
+        <div class="cmsg"><img src="assets/brand/claude-spark.svg" alt=""/>
+          <div class="txt">Done. Revenue, signups and churn — updated live.</div></div>
+        <div id="artchip">
+          <div class="tile"><img src="assets/brand/claude-spark-ivory.svg" alt=""/></div>
+          <div><div class="at">Launch dashboard</div><div class="as">Artifact · Interactive</div></div>
+        </div>
+        <div class="spacer"></div>
+        <div id="minicomposer">Reply to Claude…</div>
+      </div>
+      <div class="card" id="panel">
+        <div id="panelhead">
+          <img src="assets/brand/claude-spark.svg" alt=""/>
+          <div><div class="pt">Launch dashboard</div><div class="ps">Artifact</div></div>
+          <div class="pbtn">Copy</div><div class="pbtn dark">Publish</div>
+        </div>
+        <div id="panelbody">
+          <div id="kpis">
+            <div class="kpi"><div class="kl">Revenue</div><div class="kv">$128k</div><div class="kd">▲ 18% this week</div></div>
+            <div class="kpi"><div class="kl">Signups</div><div class="kv">4,209</div><div class="kd">▲ 12% this week</div></div>
+            <div class="kpi"><div class="kl">Churn</div><div class="kv">1.9%</div><div class="kd">▼ 0.4 pts</div></div>
+          </div>
+          <div id="chart">
+            <div class="barwrap"><div class="bar alt" style="height:38%"></div></div>
+            <div class="barwrap"><div class="bar alt" style="height:52%"></div></div>
+            <div class="barwrap"><div class="bar" style="height:64%"></div></div>
+            <div class="barwrap"><div class="bar alt" style="height:58%"></div></div>
+            <div class="barwrap"><div class="bar" style="height:80%"></div></div>
+            <div class="barwrap"><div class="bar" style="height:96%"></div></div>
+          </div>
+          <div id="chartlabels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6 25-30 documents -->
+  <section class="scene" id="s6">
+    <h1 id="h6"></h1>
+    <div id="docrow">
+      <div id="docstack">
+        <div class="page"><div class="pl dark"></div><div class="pl"></div><div class="pl" style="width:88%"></div><div class="pl"></div><div class="pl" style="width:76%"></div><div class="pl"></div><div class="pl" style="width:92%"></div><div class="pl"></div><div class="pl" style="width:70%"></div><div class="pl"></div><div class="pl" style="width:82%"></div><div class="pl" style="width:60%"></div></div>
+        <div class="page"><div class="pl dark"></div><div class="pl"></div><div class="pl" style="width:84%"></div><div class="pl"></div><div class="pl" style="width:90%"></div><div class="pl"></div><div class="pl" style="width:72%"></div><div class="pl"></div><div class="pl" style="width:86%"></div><div class="pl" style="width:74%"></div><div class="pl"></div><div class="pl" style="width:64%"></div></div>
+        <div class="page"><div class="pl dark"></div><div class="pl"></div><div class="pl" style="width:90%"></div><div class="pl"></div><div class="pl" style="width:80%"></div><div class="pl"></div><div class="pl" style="width:94%"></div><div class="pl"></div><div class="pl" style="width:66%"></div><div class="pl" style="width:88%"></div><div class="pl" style="width:78%"></div><div class="pl" style="width:58%"></div></div>
+      </div>
+      <div id="arrow6">→</div>
+      <div class="card" id="summary">
+        <h3>The short version</h3>
+        <div class="bullet"><div class="ck">✓</div><div>Revenue grew, costs stayed flat</div></div>
+        <div class="bullet"><div class="ck">✓</div><div>Two risks worth watching</div></div>
+        <div class="bullet"><div class="ck">✓</div><div>One decision needed Friday</div></div>
+        <div id="counter"><b id="countnum">0</b> pages read → three ideas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 30-34.5 reasoning -->
+  <section class="scene" id="s7">
+    <h1 id="h7"></h1>
+    <div id="pathwrap">
+      <svg width="1640" height="124" style="position:absolute;top:0;left:0">
+        <path id="reasonpath" d="M205 62 L615 62 L1025 62 L1435 62"
+              fill="none" stroke="#d97757" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <div class="node" style="left:0"><div class="ball"><img src="assets/brand/claude-spark.svg" alt=""/></div>
+        <h4>Understand</h4><p>What is really being asked?</p></div>
+      <div class="node" style="left:410px"><div class="ball"><img src="assets/brand/claude-spark.svg" alt=""/></div>
+        <h4>Explore</h4><p>Options, evidence, trade-offs</p></div>
+      <div class="node" style="left:820px"><div class="ball"><img src="assets/brand/claude-spark.svg" alt=""/></div>
+        <h4>Check</h4><p>Catch the weak spots early</p></div>
+      <div class="node" style="left:1230px"><div class="ball"><img src="assets/brand/claude-spark.svg" alt=""/></div>
+        <h4>Answer</h4><p>Clear, honest, useful</p></div>
+    </div>
+    <div id="s7chips">
+      <div class="chip">Long context</div>
+      <div class="chip">Careful with facts</div>
+      <div class="chip">Shows its work</div>
+    </div>
+  </section>
+
+  <!-- S8 34.5-38.5 closing -->
+  <section class="scene" id="s8">
+    <div class="lockup">
+      <img id="spark8" src="assets/brand/claude-spark.svg" width="184" height="184" alt=""/>
+      <div class="name" id="name8"></div>
+    </div>
+    <div class="tag" id="tag8">Think <i>bigger.</i> Build <i>calmer.</i></div>
+    <div id="finalpill"><img src="assets/brand/claude-spark-ivory.svg" alt=""/>claude.ai</div>
+    <div class="models" id="models8">OPUS 5.6&nbsp;&nbsp;·&nbsp;&nbsp;SONNET 5.6&nbsp;&nbsp;·&nbsp;&nbsp;HAIKU 5.5</div>
+  </section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function letters(el,text){el.innerHTML=[...text].map(c=>`<span class="ltr">${c===" "?"&nbsp;":c}</span>`).join("");return el.children}
+function words(el,toks){el.innerHTML=toks.map(w=>`<span class="word">${w}</span>`).join(" ");return el.children}
+const C=w=>`<span class="clay">${w}</span>`;
+const L1=letters($("#name1"),"Claude"), L8=letters($("#name8"),"Claude");
+const W2=words($("#h2"),['Ask','anything.']);
+const W3=words($("#h3"),['Three','models.',C('One'),'standard.']);
+const W4=words($("#h4"),['Idea','in.<br>',C('Software'),'out.']);
+const W5=words($("#h5"),['Artifacts,','not','just',C('answers.')]);
+const W6=words($("#h6"),['Long','documents,',C('short'),'answers.']);
+const W7=words($("#h7"),['Reasoning','you','can',C('follow.')]);
+
+/* computed geometry: offsets measured from the real layout, never eyeballed */
+function relTo(el,ancestor){let x=0,y=0,n=el;
+  while(n&&n!==ancestor){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}
+  return{x,y,w:el.offsetWidth,h:el.offsetHeight}}
+const chatwin=$("#chatwin");
+const sendBox=relTo($("#send"),chatwin);
+const opusBox=relTo($("#ddOpus"),chatwin);
+const codeLines=$$(".cline");
+const hlY=i=>codeLines[i].offsetTop;            /* relative to #codebody (offsetParent) */
+const hlH=codeLines[0].offsetHeight;
+
+const tl=gsap.timeline({paused:true});
+const EASE="expo.out", BACK="back.out(1.9)", INOUT="power4.inOut";
+tl.fromTo("#dots",{x:0,y:0},{x:-46,y:-23,duration:38.5,ease:"none"},0);
+tl.fromTo("#glow",{x:0,y:0,scale:1},{x:-260,y:190,scale:1.2,duration:38.5,ease:"sine.inOut"},0);
+tl.fromTo("#glow2",{x:0,y:0},{x:220,y:-160,duration:38.5,ease:"sine.inOut"},0);
+
+function sceneIn(id,t,from){tl.set(id,{opacity:1},t);
+  tl.fromTo(id,from,{x:0,y:0,scale:1,rotation:0,filter:"blur(0px)",clipPath:"inset(0% 0% 0% 0%)",duration:.75,ease:INOUT},t);}
+function sceneOut(id,t,to){tl.to(id,{...to,opacity:0,duration:.6,ease:"power3.in"},t);
+  tl.set(id,{opacity:0},t+.62);}
+function wordPop(w,t,stag=.09){tl.fromTo(w,{y:80,opacity:0,filter:"blur(12px)"},
+  {y:0,opacity:1,filter:"blur(0px)",duration:.85,ease:EASE,stagger:stag},t);}
+function rise(el,t,d=.8){tl.fromTo(el,{y:56,opacity:0},{y:0,opacity:1,duration:d,ease:EASE},t);}
+
+/* S1 */
+tl.set("#s1",{opacity:1},0);
+rise("#eye1",.15,.7);
+tl.fromTo("#spark1",{scale:0,rotation:-150,opacity:0},
+  {scale:1,rotation:0,opacity:1,duration:1,ease:"elastic.out(1,.55)"},.35);
+tl.fromTo(L1,{y:150,opacity:0,filter:"blur(14px)"},
+  {y:0,opacity:1,filter:"blur(0px)",duration:1,ease:"back.out(1.3)",stagger:.07},.5);
+rise("#sub1",1.35);
+tl.fromTo(".modelchip",{y:64,opacity:0,scale:.9},
+  {y:0,opacity:1,scale:1,duration:.8,ease:BACK,stagger:.14},1.7);
+tl.to("#spark1",{rotation:36,duration:1.6,ease:"sine.inOut"},1.9);
+sceneOut("#s1",3.05,{y:-120,scale:1.1,filter:"blur(10px)"});
+
+/* S2 chat UI */
+sceneIn("#s2",3.35,{y:140,scale:.95,filter:"blur(12px)"});
+wordPop(W2,3.55,.11); rise("#sub2",3.8);
+tl.fromTo("#chatwin",{y:170,opacity:0,scale:.96},
+  {y:0,opacity:1,scale:1,duration:1,ease:EASE},3.6);
+tl.fromTo("#sidebar .sbitem",{x:-44,opacity:0},{x:0,opacity:1,duration:.6,ease:EASE,stagger:.09},4.1);
+const MSG="Plan our launch week and draft the announcement.";
+const typeObj={n:0};
+tl.to(typeObj,{n:MSG.length,duration:1.55,ease:"power1.inOut",
+  onUpdate:()=>{$("#typed").textContent=MSG.slice(0,Math.round(typeObj.n))}},4.55);
+tl.to("#caret",{opacity:0,duration:.28,ease:"steps(1)",yoyo:true,repeat:11},4.55);
+/* model picker: cursor opens dropdown, picks Opus 5.6 */
+tl.set("#cursor",{x:sendBox.x-560,y:sendBox.y+40,opacity:0},3.4);
+tl.set("#ripple",{x:opusBox.x+opusBox.w/2-15,y:opusBox.y+opusBox.h/2-15,scale:.2,opacity:0},3.4);
+tl.to("#cursor",{opacity:1,duration:.25},5.95);
+tl.to("#cursor",{x:opusBox.x+opusBox.w/2-8,y:opusBox.y+opusBox.h/2-6,duration:.65,ease:"power3.inOut"},6.0);
+tl.fromTo("#dropdown",{opacity:0,y:26,scale:.96,transformOrigin:"100% 100%"},
+  {opacity:1,y:0,scale:1,duration:.55,ease:"back.out(1.6)"},6.05);
+tl.to("#cursor",{scale:.82,duration:.1,yoyo:true,repeat:1,ease:"power2.inOut"},6.7);
+tl.fromTo("#ripple",{scale:.25,opacity:.95},{scale:3.2,opacity:0,duration:.6,ease:EASE},6.72);
+tl.to("#ddOpus",{backgroundColor:"#f5f4ed",duration:.35},6.75);
+tl.set("#ddCheck",{opacity:1},6.8); tl.set("#ddCheckSonnet",{opacity:0},6.8);
+tl.set("#ddCheck",{opacity:0},3.4); tl.set("#ddCheckSonnet",{opacity:1},3.4);
+tl.set("#chipSonnet",{opacity:1},3.4); tl.set("#chipOpus",{opacity:0},3.4);
+tl.set("#chipSonnet",{opacity:0},6.85); tl.set("#chipOpus",{opacity:1},6.85);
+tl.to("#dropdown",{opacity:0,y:18,scale:.97,duration:.45,ease:"power3.in"},7.15);
+/* send + answer */
+tl.to("#cursor",{x:sendBox.x+sendBox.w/2-8,y:sendBox.y+sendBox.h/2-6,duration:.55,ease:"power3.inOut"},7.25);
+tl.to("#cursor",{scale:.82,duration:.1,yoyo:true,repeat:1,ease:"power2.inOut"},7.82);
+tl.fromTo("#send",{scale:1},{scale:.86,duration:.12,yoyo:true,repeat:1,ease:"power2.inOut"},7.82);
+tl.to("#cursor",{opacity:0,duration:.3},8.05);
+tl.fromTo("#answer",{opacity:0,y:44},{opacity:1,y:0,duration:.8,ease:"back.out(1.5)"},7.95);
+tl.fromTo(".aline",{scaleX:0},{scaleX:1,duration:.65,ease:EASE,stagger:.13},8.15);
+tl.fromTo(".sgchip",{y:36,opacity:0},{y:0,opacity:1,duration:.55,ease:BACK,stagger:.08},8.12);
+sceneOut("#s2",8.55,{x:-420,rotation:-2,filter:"blur(8px)"});
+
+/* S3 models */
+sceneIn("#s3",8.85,{x:420,rotation:2,filter:"blur(8px)"});
+rise("#eye3",9.0,.7); wordPop(W3,9.15,.09);
+$$(".mcard").forEach((c,i)=>{
+  tl.fromTo(c,{y:280,opacity:0,rotation:i===0?-5:i===2?5:0},
+    {y:0,opacity:1,rotation:0,duration:1,ease:"back.out(1.45)"},9.7+i*.22);});
+tl.fromTo(".mbadge",{scale:.5,opacity:0,xPercent:-50},
+  {scale:1,opacity:1,xPercent:-50,duration:.7,ease:"back.out(2.2)"},10.6);
+tl.fromTo(".mspark",{rotation:-90,scale:.6},{rotation:0,scale:1,duration:.9,ease:"back.out(1.8)",stagger:.22},10.0);
+sceneOut("#s3",13.55,{scale:1.45,filter:"blur(12px)"});
+
+/* S4 code */
+sceneIn("#s4",13.85,{scale:.84,filter:"blur(12px)"});
+tl.fromTo("#codewin",{y:140,opacity:0},{y:0,opacity:1,duration:1,ease:EASE},14.0);
+tl.fromTo(".ccchip",{y:-44,opacity:0},{y:0,opacity:1,duration:.7,ease:BACK},14.15);
+wordPop(W4,14.3,.1); rise("#sub4",14.75);
+codeLines.forEach((l,i)=>tl.fromTo(l,{opacity:0,x:-40},
+  {opacity:1,x:0,duration:.55,ease:EASE},14.5+i*.3));
+/* highlight bar: exact line box, computed from offsetTop/offsetHeight */
+tl.set("#hlbar",{height:hlH,y:hlY(2)},14.0);
+tl.to("#hlbar",{opacity:1,duration:.3},15.35);
+tl.to("#hlbar",{y:hlY(3),duration:.55,ease:"power3.inOut"},15.95);
+tl.to("#hlbar",{y:hlY(4),duration:.55,ease:"power3.inOut"},16.65);
+tl.to("#hlbar",{opacity:0,duration:.4},17.7);
+tl.fromTo("#testbadge",{y:26,opacity:0},{y:0,opacity:1,duration:.7,ease:"back.out(1.8)"},17.95);
+sceneOut("#s4",19.05,{y:160,scale:.94,filter:"blur(10px)"});
+
+/* S5 artifacts */
+sceneIn("#s5",19.35,{y:-140,filter:"blur(10px)"});
+wordPop(W5,19.55,.08); rise("#sub5",19.85);
+tl.fromTo("#minichat",{x:-240,opacity:0},{x:0,opacity:1,duration:.95,ease:EASE},19.8);
+tl.fromTo("#panel",{x:280,opacity:0,scale:.96},{x:0,opacity:1,scale:1,duration:.95,ease:EASE},19.95);
+tl.fromTo(".ububble",{y:50,opacity:0,scale:.92},{y:0,opacity:1,scale:1,duration:.7,ease:BACK},20.5);
+tl.fromTo(".cmsg",{y:44,opacity:0},{y:0,opacity:1,duration:.7,ease:EASE},21.05);
+tl.fromTo("#artchip",{y:54,opacity:0,scale:.94},{y:0,opacity:1,scale:1,duration:.75,ease:"back.out(1.7)"},21.55);
+tl.fromTo(".kpi",{y:70,opacity:0},{y:0,opacity:1,duration:.75,ease:EASE,stagger:.16},20.7);
+tl.fromTo(".bar",{scaleY:0},{scaleY:1,duration:1,ease:"back.out(1.25)",stagger:.11},21.3);
+sceneOut("#s5",24.55,{clipPath:"inset(0 0 100% 0)",y:-80});
+
+/* S6 documents */
+sceneIn("#s6",24.85,{clipPath:"inset(100% 0 0 0)",y:80});
+wordPop(W6,25.05,.08);
+$$(".page").forEach((p,i)=>tl.fromTo(p,{y:280,opacity:0,rotation:(i-1)*11},
+  {y:0,opacity:1,rotation:(i-1)*4.5,x:(i-1)*30,duration:.95,ease:"back.out(1.45)"},25.5+i*.18));
+tl.fromTo("#arrow6",{x:-60,opacity:0},{x:0,opacity:1,duration:.65,ease:BACK},26.25);
+tl.fromTo("#summary",{x:260,opacity:0},{x:0,opacity:1,duration:.95,ease:"back.out(1.45)"},26.45);
+tl.fromTo(".bullet",{x:80,opacity:0},{x:0,opacity:1,duration:.65,ease:EASE,stagger:.22},26.9);
+const cnt={v:0};
+tl.to(cnt,{v:120,duration:1.4,ease:"power3.out",
+  onUpdate:()=>{$("#countnum").textContent=Math.round(cnt.v)}},26.85);
+sceneOut("#s6",29.55,{scale:.9,rotation:1.4,filter:"blur(9px)"});
+
+/* S7 reasoning */
+sceneIn("#s7",29.85,{scale:1.08,filter:"blur(9px)"});
+wordPop(W7,30.05,.09);
+const path=$("#reasonpath"), PL=path.getTotalLength();
+tl.set(path,{strokeDasharray:PL,strokeDashoffset:PL},29.9);
+tl.to(path,{strokeDashoffset:0,duration:2.2,ease:"power2.inOut"},30.6);
+$$(".node").forEach((nd,i)=>{
+  tl.fromTo(nd,{y:110,opacity:0,scale:.85},{y:0,opacity:1,scale:1,duration:.8,ease:"back.out(1.8)"},30.65+i*.55);
+  tl.fromTo(nd.querySelector(".ball"),{backgroundColor:"#ffffff"},
+    {backgroundColor:"#f7e3d5",duration:.45,ease:"sine.out"},30.95+i*.55);});
+tl.fromTo("#s7chips .chip",{y:70,opacity:0,scale:.85},
+  {y:0,opacity:1,scale:1,duration:.75,ease:BACK,stagger:.18},32.9);
+sceneOut("#s7",34.05,{y:220,scale:.92,filter:"blur(10px)"});
+
+/* S8 closing */
+sceneIn("#s8",34.35,{y:-160,scale:.96,filter:"blur(10px)"});
+tl.fromTo("#spark8",{scale:0,rotation:-150,opacity:0},
+  {scale:1,rotation:0,opacity:1,duration:1,ease:"elastic.out(1,.5)"},34.6);
+tl.fromTo(L8,{y:140,opacity:0,filter:"blur(14px)"},
+  {y:0,opacity:1,filter:"blur(0px)",duration:1,ease:"back.out(1.3)",stagger:.07},34.75);
+tl.fromTo("#tag8",{y:56,opacity:0,filter:"blur(10px)"},
+  {y:0,opacity:1,filter:"blur(0px)",duration:.9,ease:EASE},35.7);
+tl.fromTo("#finalpill",{scale:.65,opacity:0,y:36},
+  {scale:1,opacity:1,y:0,duration:.85,ease:"back.out(2.1)"},36.3);
+rise("#models8",36.9,.7);
+tl.to("#spark8",{rotation:36,duration:1.7,ease:"sine.inOut"},35.7);
+tl.to("#root",{opacity:1,duration:.1},38.4);
+
+window.__timelines=window.__timelines||{};
+window.__timelines["root"]=tl;
+</script>
+</body>
+</html>
